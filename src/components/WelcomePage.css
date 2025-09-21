@@ -1,0 +1,126 @@
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(to bottom, #a0e9ff, #ffffff);
+  overflow: hidden;
+  font-family: "Comic Neue", "Baloo Bhai", sans-serif;
+}
+
+.welcome-content {
+  z-index: 2;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-title {
+  font-size: 2.5rem;
+  color: #0077b6;
+  margin-bottom: 0.5rem;
+  animation: bounce 2s infinite;
+}
+
+.welcome-subtitle {
+  font-size: 1.2rem;
+  color: #023e8a;
+  margin-bottom: 1.5rem;
+}
+
+.name-input {
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 2px solid #0077b6;
+  outline: none;
+  width: 250px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 1rem;
+}
+
+.start-button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 15px;
+  background-color: #00b4d8;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.start-button:hover {
+  background-color: #0096c7;
+  transform: scale(1.1);
+}
+
+.start-button:active {
+  transform: scale(0.95);
+}
+
+/* Background animation */
+.animated-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.drop {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #48cae4;
+  border-radius: 50%;
+  bottom: 100%;
+  animation: fall 4s infinite;
+}
+
+.drop:nth-child(1) {
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.drop:nth-child(2) {
+  left: 50%;
+  animation-delay: 1.5s;
+}
+
+.drop:nth-child(3) {
+  left: 80%;
+  animation-delay: 3s;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}

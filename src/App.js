@@ -1,23 +1,60 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React, { useState } from "react";
+import WelcomePage from "./components/WelcomePage";
+import InstructionsModal from "./components/InstructionsModal";
+import GameBoard from "./components/GameBoard";
+import GameOverScreen from "./components/GameOverScreen";
+import "./App.css";
 
 function App() {
+  // stages: "welcome" | "instructions" | "game" | "gameover"
+  const [stage, setStage] = useState("welcome");
+  const [playerName, setPlayerName] = useState("");
+  const [result, setResult] = useState(null);
+
+  // Called by WelcomePage when player enters name and clicks Start
+  function handleStart(name) {
+    setPlayerName(name);
+    setStage("instructions");
+  }
+
+  // Called by InstructionsModal when player clicks "Got it!"
+  function handleInstructionsDone() {
+    setStage("game");
+  }
+
+  // Called by GameBoard when the round ends
+  function handleGameEnd(summary) {
+    setResult(summary);
+    setStage("gameover");
+  }
+
+  // Restart the whole flow
+  function handleRestart() {
+    setResult(null);
+    setPlayerName("");
+    setStage("welcome");
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-root">
+      {stage === "welcome" && <WelcomePage onStart={handleStart} />}
+
+      {stage === "instructions" && (
+        <InstructionsModal onClose={handleInstructionsDone} playerName={playerName} />
+      )}
+
+      {stage === "game" && (
+        <GameBoard playerName={playerName} onGameEnd={handleGameEnd} />
+      )}
+
+      {stage === "gameover" && (
+        <GameOverScreen
+          result={result}
+          playerName={playerName}
+          onRestart={handleRestart}
+        />
+      )}
     </div>
   );
 }
